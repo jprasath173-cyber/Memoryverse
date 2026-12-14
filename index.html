@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1c">
+<meta name="description" content="Your life, saved as a universe of memories.">
+<title>MEMORYVERSE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#080d1c;--panel:#101a30;--panel2:#14213b;--line:#263754;--text:#edf3ff;--muted:#91a2c1;--gold:#e8c77b;--cyan:#78d9e8;--pink:#d9a0ef}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#25365d 0,#101a30 38%,var(--bg) 75%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:900px;margin:auto;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0 16px;gap:10px}.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#e8c77b,#a77ad5 55%,#4bb6d0);display:grid;place-items:center;color:#101426;font-size:21px;box-shadow:0 0 24px #b99be755}.brand h1{font-size:17px;letter-spacing:3px;margin:0;color:var(--gold)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px}.iconbtn,.ghost{border:1px solid var(--line);background:#101a30cc;border-radius:13px;padding:10px 12px}
+.hero{border:1px solid #34486c;border-radius:24px;padding:20px;background:linear-gradient(135deg,#182947dd,#111a30ee 65%,#241d3d);position:relative;overflow:hidden;box-shadow:0 18px 45px #0004}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #e8c77b22;border-radius:50%;right:-75px;top:-95px;box-shadow:0 0 0 22px #e8c77b0b,0 0 0 48px #e8c77b08}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:700}.hero h2{font-size:clamp(25px,6vw,38px);line-height:1.1;margin:9px 0}.hero p{color:#b7c5dc;max-width:480px;font-size:13px;margin:0 0 16px}.heroStats{display:flex;gap:20px}.heroStats b{display:block;font-size:20px;color:var(--gold)}.heroStats span{font-size:10px;color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}.sectionhead h3{margin:0;font-size:15px;letter-spacing:.3px}.muted{color:var(--muted)}
+.primary{border:0;border-radius:14px;padding:12px 16px;background:linear-gradient(100deg,#e8c77b,#d8a8d9);color:#151426;font-weight:750;box-shadow:0 7px 22px #d7b17c30}
+.search{width:100%;background:#0e172a;border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--text);outline:none}
+.filters{display:flex;gap:7px;overflow:auto;padding:10px 0 2px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid var(--line);background:#101a30;border-radius:99px;padding:7px 12px;color:var(--muted);font-size:11px}.chip.active{border-color:var(--gold);color:var(--gold);background:#e8c77b12}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.memory{border:1px solid var(--line);border-radius:17px;background:linear-gradient(150deg,#172541,#10182a);overflow:hidden;min-width:0;cursor:pointer;transition:transform .15s}.memory:active{transform:scale(.98)}.thumb{height:118px;background:radial-gradient(circle at 50% 35%,#405c87,#18243d 68%);display:grid;place-items:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.thumb .emoji{font-size:35px;filter:drop-shadow(0 5px 10px #0008)}.memoryBody{padding:11px}.memoryBody h4{margin:0 0 4px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.memoryBody p{margin:0;color:var(--muted);font-size:10px}.tag{display:inline-block;margin-top:8px;border:1px solid #536c8a;border-radius:99px;padding:3px 7px;color:#b9d9e8;font-size:9px}
+.empty{border:1px dashed #40516e;border-radius:18px;text-align:center;padding:26px 16px;color:var(--muted);grid-column:1/-1}.empty strong{display:block;color:var(--text);margin:8px 0}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#080d1ceF;border-top:1px solid #263754;display:flex;justify-content:center;gap:12px;backdrop-filter:blur(18px);z-index:5}.bottomnav button{background:transparent;border:0;color:var(--muted);font-size:10px;min-width:72px;padding:5px}.bottomnav button span{display:block;font-size:20px;margin-bottom:2px}.bottomnav button.active{color:var(--gold)}
+.overlay{position:fixed;inset:0;background:#030713c9;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.overlay.show{display:flex}.sheet{width:min(680px,100%);max-height:92vh;overflow:auto;background:#101a30;border:1px solid #3b4d6b;border-radius:23px 23px 17px 17px;padding:18px;box-shadow:0 20px 80px #0009}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sheethead h3{margin:0;font-size:17px}.close{border:1px solid var(--line);background:#17243c;border-radius:10px;padding:7px 10px}
+.field{margin:12px 0}.field label{display:block;color:#b5c5dd;font-size:11px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#0a1325;color:var(--text);border-radius:12px;padding:12px;outline:none}.field textarea{min-height:105px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formactions{display:flex;gap:8px;margin-top:16px}.formactions button{flex:1}.secondary{background:#1a2944;border:1px solid var(--line);border-radius:13px;padding:11px}.detailImage{width:100%;max-height:250px;object-fit:cover;border-radius:15px;margin:8px 0}.detailText{white-space:pre-wrap;color:#d5deee;font-size:13px}.timelineItem{border-left:2px solid #8c79b9;margin-left:8px;padding:0 0 18px 16px;position:relative}.timelineItem:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold);left:-5.5px;top:3px}.timelineItem b{font-size:12px}.timelineItem p{margin:3px 0;color:var(--muted);font-size:11px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#263754;border:1px solid #60779b;padding:10px 15px;border-radius:99px;font-size:12px;display:none;z-index:30;max-width:90vw;text-align:center}
+@media(min-width:650px){.app{padding-left:24px;padding-right:24px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.thumb{height:145px}.overlay{align-items:center}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h1>MEMORYVERSE</h1><small>YOUR LIFE. YOUR UNIVERSE.</small></div></div>
+ <button class="iconbtn" id="settingsBtn" aria-label="Settings">⚙</button>
+</header>
+<section class="hero">
+ <div class="eyebrow">PERSONAL MEMORY SPACE</div>
+ <h2>Your memories,<br>in their own orbit.</h2>
+ <p>Capture a moment today. Revisit the feeling whenever you want. Your memories stay on this device.</p>
+ <div class="heroStats"><div><b id="totalCount">0</b><span>MEMORIES</span></div><div><b id="yearCount">0</b><span>THIS YEAR</span></div><div><b id="tagCount">0</b><span>COLLECTIONS</span></div></div>
+</section>
+<div class="sectionhead"><h3>Explore your universe</h3><button class="primary" id="addBtn">＋ New memory</button></div>
+<input class="search" id="search" placeholder="Search memories, places or feelings…" autocomplete="off">
+<div class="filters" id="filters">
+ <button class="chip active" data-filter="All">All</button><button class="chip" data-filter="Moments">Moments</button><button class="chip" data-filter="People">People</button><button class="chip" data-filter="Places">Places</button><button class="chip" data-filter="Milestones">Milestones</button><button class="chip" data-filter="Thoughts">Thoughts</button>
+</div>
+<div class="sectionhead"><h3 id="listTitle">Recent memories</h3><span class="muted" id="shownCount" style="font-size:10px">0 saved</span></div>
+<div class="grid" id="memoryGrid"></div>
+</div>
+<nav class="bottomnav">
+ <button class="active" data-view="home"><span>⌂</span>Universe</button>
+ <button data-view="timeline"><span>◷</span>Timeline</button>
+ <button data-view="collections"><span>◈</span>Collections</button>
+ <button data-view="backup"><span>⇧</span>Backup</button>
+</nav>
+<div class="overlay" id="editor"><div class="sheet">
+ <div class="sheethead"><h3 id="editorTitle">Create a memory</h3><button class="close" data-close="editor">✕</button></div>
+ <form id="memoryForm">
+  <input type="hidden" id="memoryId">
+  <div class="field"><label for="title">Memory title *</label><input id="title" maxlength="80" placeholder="A day worth remembering" required></div>
+  <div class="row">
+   <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
+   <div class="field"><label for="category">Collection</label><select id="category"><option>Moments</option><option>People</option><option>Places</option><option>Milestones</option><option>Thoughts</option></select></div>
+  </div>
+  <div class="row">
+   <div class="field"><label for="mood">Feeling</label><select id="mood"><option>😊 Happy</option><option>🥰 Loved</option><option>😂 Funny</option><option>🌿 Peaceful</option><option>🥹 Emotional</option><option>🚀 Excited</option><option>🤔 Thoughtful</option><option>😔 Difficult</option></select></div>
+   <div class="field"><label for="place">Place (optional)</label><input id="place" maxlength="80" placeholder="Where it happened"></div>
+  </div>
+  <div class="field"><label for="description">Your story</label><textarea id="description" maxlength="5000" placeholder="What happened? What do you want future-you to remember?"></textarea></div>
+  <div class="field"><label for="photo">Attach a photo (optional)</label><input id="photo" type="file" accept="image/*"></div>
+  <div class="formactions"><button type="button" class="secondary" data-close="editor">Cancel</button><button class="primary" type="submit">Save memory ✦</button></div>
+ </form>
+</div></div>
+<div class="overlay" id="detail"><div class="sheet" id="detailContent"></div></div>
+<div class="overlay" id="settings"><div class="sheet">
+ <div class="sheethead"><h3>Settings & privacy</h3><button class="close" data-close="settings">✕</button></div>
+ <p class="muted" style="font-size:12px">MEMORYVERSE stores your memories locally in this browser on this device. No account or server is used.</p>
+ <button class="secondary" id="exportBtn" style="width:100%;margin:6px 0">Export all memories as backup</button>
+ <button class="secondary" id="importBtn" style="width:100%;margin:6px 0">Import a backup file</button>
+ <input type="file" id="importFile" accept="application/json" hidden>
+ <p class="muted" style="font-size:11px">Keep a backup before clearing browser data or uninstalling the app. Photos are included in exported backups.</p>
+ <button class="secondary" id="clearBtn" style="width:100%;margin:6px 0;color:#ff9c9c">Delete all memories</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DB_NAME='memoryverse-db', STORE='memories'; let db, activeFilter='All', currentView='home', currentDetail=null;
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+function allMemories(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.date.localeCompare(a.date)||b.created-b.created));r.onerror=()=>reject(r.error);});}
+function saveMemory(m){return new Promise((resolve,reject)=>{const r=tx('readwrite').put(m);r.onsuccess=resolve;r.onerror=()=>reject(r.error);});}
+function deleteMemory(id){return new Promise((resolve,reject)=>{const r=tx('readwrite').delete(id);r.onsuccess=resolve;r.onerror=()=>reject(r.error);});}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2400);}
+function openSheet(id){$(id).classList.add('show')}function closeSheet(id){$(id).classList.remove('show')}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeSheet(b.dataset.close)));
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')}));
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function prettyDate(d){if(!d)return '';return new Date(d+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});}
+async function render(){const memories=await allMemories();$('totalCount').textContent=memories.length;$('yearCount').textContent=memories.filter(m=>m.date?.startsWith(String(new Date().getFullYear()))).length;$('tagCount').textContent=new Set(memories.map(m=>m.category)).size;
+const q=$('search').value.toLowerCase();let shown=memories.filter(m=>(activeFilter==='All'||m.category===activeFilter)&&[m.title,m.description,m.place,m.category,m.mood].join(' ').toLowerCase().includes(q));
+$('shownCount').textContent=shown.length+' saved';$('listTitle').textContent=currentView==='timeline'?'Your timeline':currentView==='collections'?'Collections':'Recent memories';
+if(currentView==='collections'){const cats=['Moments','People','Places','Milestones','Thoughts'];$('memoryGrid').innerHTML=cats.map(c=>{const n=memories.filter(m=>m.category===c).length;return `<div class="memory" data-cat="${c}"><div class="thumb"><span class="emoji">${({Moments:'✨',People:'♡',Places:'⌖',Milestones:'🏆',Thoughts:'☾'})[c]}</span></div><div class="memoryBody"><h4>${c}</h4><p>${n} memories</p></div></div>`}).join('');document.querySelectorAll('[data-cat]').forEach(el=>el.onclick=()=>{activeFilter=el.dataset.cat;currentView='home';document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===activeFilter));render();});return;}
+if(currentView==='backup'){$('memoryGrid').innerHTML=`<div class="empty"><div style="font-size:30px">✦</div><strong>Your memories belong to you.</strong>Export a JSON backup to keep a portable copy, or import one on another device.<br><br><button class="primary" id="backupExport">Export backup</button> <button class="secondary" id="backupImport">Import backup</button></div>`;$('backupExport').onclick=exportBackup;$('backupImport').onclick=()=>$('importFile').click();return;}
+if(currentView==='timeline'){shown.sort((a,b)=>a.date.localeCompare(b.date));}
+$('memoryGrid').innerHTML=shown.length?shown.map(m=>`<article class="memory" data-id="${esc(m.id)}"><div class="thumb">${m.photo?`<img src="${m.photo}" alt="">`:`<span class="emoji">${esc(m.mood.split(' ')[0]||'✦')}</span>`}</div><div class="memoryBody"><h4>${esc(m.title)}</h4><p>${prettyDate(m.date)}${m.place?' · '+esc(m.place):''}</p><span class="tag">${esc(m.category)}</span></div></article>`).join(''):`<div class="empty"><div style="font-size:32px">✧</div><strong>${q?'No matching memories':'Your universe is waiting.'}</strong>${q?'Try another search.':'Save your first moment and watch your memory universe grow.'}<br><br>${q?'':'<button class="primary" id="emptyAdd">Create first memory</button>'}</div>`;
+document.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>showDetail(el.dataset.id));const ea=$('emptyAdd');if(ea)ea.onclick=()=>openEditor();
+}
+function openEditor(m=null){$('memoryForm').reset();$('memoryId').value=m?.id||'';$('editorTitle').textContent=m?'Edit memory':'Create a memory';$('title').value=m?.title||'';$('date').value=m?.date||new Date().toISOString().slice(0,10);$('category').value=m?.category||'Moments';$('mood').value=m?.mood||'😊 Happy';$('place').value=m?.place||'';$('description').value=m?.description||'';$('photo').value='';$('photo').dataset.existing=m?.photo||'';openSheet('editor');}
+$('addBtn').onclick=()=>openEditor();
+$('memoryForm').onsubmit=async e=>{e.preventDefault();const id=$('memoryId').value||crypto.randomUUID();let photo=$('photo').dataset.existing||'';const file=$('photo').files[0];if(file){if(file.size>7*1024*1024){toast('Choose an image smaller than 7 MB.');return;}photo=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});}
+const old=(await allMemories()).find(x=>x.id===id);const m={id,title:$('title').value.trim(),date:$('date').value,category:$('category').value,mood:$('mood').value,place:$('place').value.trim(),description:$('description').value.trim(),photo,created:old?.created||Date.now(),updated:Date.now()};await saveMemory(m);closeSheet('editor');toast('Memory saved to your universe ✦');render();};
+async function showDetail(id){const m=(await allMemories()).find(x=>x.id===id);if(!m)return;currentDetail=m;$('detailContent').innerHTML=`<div class="sheethead"><h3>${esc(m.title)}</h3><button class="close" data-close="detail">✕</button></div>${m.photo?`<img class="detailImage" src="${m.photo}" alt="Memory photo">`:''}<p class="muted" style="font-size:11px">${prettyDate(m.date)} · ${esc(m.category)} · ${esc(m.mood)}</p>${m.place?`<p style="font-size:12px">⌖ ${esc(m.place)}</p>`:''}<div class="detailText">${esc(m.description||'No story added yet.')}</div><div class="formactions"><button class="secondary" id="deleteOne">Delete</button><button class="primary" id="editOne">Edit memory</button></div>`;openSheet('detail');$('detailContent').querySelector('[data-close]').onclick=()=>closeSheet('detail');$('editOne').onclick=()=>{closeSheet('detail');openEditor(m);};$('deleteOne').onclick=async()=>{if(confirm('Delete this memory permanently from this device?')){await deleteMemory(id);closeSheet('detail');toast('Memory deleted');render();}};}
+function download(name,data,type='application/json'){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+async function exportBackup(){const memories=await allMemories();download('memoryverse-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'MEMORYVERSE',version:1,exportedAt:new Date().toISOString(),memories},null,2));toast('Backup exported');}
+$('exportBtn').onclick=exportBackup;$('backupExport')?.addEventListener('click',exportBackup);
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.memories))throw Error('Invalid backup');for(const m of data.memories){if(m.id&&m.title&&m.date)await saveMemory(m);}toast('Backup imported');closeSheet('settings');render();}catch(err){alert('Could not import this backup file.');}e.target.value='';};
+$('clearBtn').onclick=async()=>{if(confirm('Delete every saved memory from this device? Export a backup first if you want to keep them.')){const memories=await allMemories();for(const m of memories)await deleteMemory(m.id);closeSheet('settings');render();toast('All memories deleted');}};
+$('settingsBtn').onclick=()=>openSheet('settings');
+$('search').oninput=render;
+$('filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===b));currentView='home';render();};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{currentView=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));if(currentView==='backup')openSheet('settings');render();});
+async function start(){try{db=await openDB();await render();}catch(e){alert('Storage is unavailable in this browser. Please open MEMORYVERSE in Chrome.');}}
+start();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
